@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hush | AI App Hero Section | Coding Stella</title>
+  <meta name="claude:search" content="A hero section for a fictional AI voice note app called Hush, on a vivid ultramarine background filled with animated peach sound-wave lines that follow the mouse. A large wide headline sits beside a demo card that types out a sample voice transcript and turns it into a written summary with to-dos, animated with GSAP. Built in plain HTML, CSS and JavaScript." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- animated sound-wave background -->
+  <canvas class="waves" id="waves" aria-hidden="true"></canvas>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="nav">
+    <a href="#" class="logo" aria-label="Hush home">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <path d="M3 16h4l3-7 4 14 4-18 4 15 3-4h4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      Hush
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#">How it works</a>
+      <a href="#">For teams</a>
+      <a href="#">Pricing</a>
+      <a href="#">Privacy</a>
+      <a href="#" class="only-mobile">Log in</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#" class="nav-login">Log in</a>
+      <a href="#" class="btn btn-ghost">Get the app</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <main class="hero">
+    <div class="copy">
+      <h1 class="headline" id="headline">
+        <span class="line"><span class="w">Say</span> <span class="w">it</span> <span class="w">out</span> <span class="w">loud.</span></span>
+        <span class="line"><span class="w">Get</span> <span class="w">it</span> <span class="w">in</span> <span class="w">writing.</span></span>
+      </h1>
+
+      <p class="sub" id="sub">
+        Hush listens to your voice notes and calls, then writes the summary, the decisions
+        and the to-do list. You just talk.
+      </p>
+
+      <div class="ctas" id="ctas">
+        <a href="#" class="btn btn-main" id="mainBtn"><span>Try Hush free</span></a>
+        <a href="#" class="link">Watch the 1-minute demo</a>
+      </div>
+
+      <p class="works" id="works">Works with Zoom, Google Meet, Teams and your phone's microphone.</p>
+    </div>
+
+    <!-- ========== DEMO CARD + FLOATING CHIPS ========== -->
+    <div class="stage" id="stage">
+    <div class="chip chip-1">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 10l14-6-5 13-2-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      Sent to #launch-team
+    </div>
+    <div class="chip chip-2">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      2 to-dos added
+    </div>
+    <div class="chip chip-3">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 6v4l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Reminder set for Wednesday
+    </div>
+
+    <section class="card" id="card" aria-label="Hush demo">
+      <div class="card-head">
+        <span class="rec-dot" id="recDot"></span>
+        <span class="status" id="status" aria-live="polite">Listening</span>
+        <span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="timer" id="timer">0:00</span>
+      </div>
+
+      <p class="transcript" id="transcript"></p>
+
+      <div class="summary" id="summary">
+        <h2>Launch plan for Thursday</h2>
+        <h3>Decided</h3>
+        <ul>
+          <li>The webinar moves to next week so the slides can be finished.</li>
+        </ul>
+        <h3>To-do</h3>
+        <ul class="todo">
+          <li><input type="checkbox" id="t1" /><label for="t1">Priya sends the launch email</label></li>
+          <li><input type="checkbox" id="t2" /><label for="t2">You finish the pricing page by Wednesday</label></li>
+        </ul>
+      </div>
+
+      <div class="card-foot">
+        <button class="rec-btn" id="recBtn" type="button">
+          <span class="rec-icon"></span>
+          <span id="recLabel">Record again</span>
+        </button>
+        <span class="card-note">Demo with a sample recording</span>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
